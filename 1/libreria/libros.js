@@ -36,8 +36,26 @@ async function obtenerDetalleLibro(id = 1) {
     }
 }
 
+async function obtenerLibroInexistente() {
+    separador('GET /api/v1/libreria/libros/9999 (error 404)');
+    try {
+        const {data, status} = await api.get('/api/v1/libreria/libros/9999');
+        console.log(`Código HTTP: ${status}`);
+        mostrarRespuesta(data);
+    } catch (error) {
+        if (error.response) {
+            console.log(`Código HTTP: ${error.response.status}`);
+            console.log('Cuerpo del error:');
+            mostrarRespuesta(error.response.data);
+        } else {
+            console.error('Error de red:', error.message);
+        }
+    }
+}
+
 module.exports = {
     obtenerMasVendidos,
     obtenerLibrosConFiltros,
     obtenerDetalleLibro,
+    obtenerLibroInexistente,
 };

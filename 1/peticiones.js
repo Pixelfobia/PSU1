@@ -30,6 +30,9 @@ async function main() {
     await pedidos.crearPedido();
     await pedidos.obtenerPedidos(42);
 
+    // 6. Libro inexistente. Error 404
+    await libros.obtenerLibroInexistente();
+
     console.log('\n Todas las peticiones han finalizado.');
 }
 
