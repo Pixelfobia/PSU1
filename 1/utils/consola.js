@@ -1,7 +1,7 @@
 // utils/consola.js
 const separador = (titulo) => {
     console.log('\n' + '='.repeat(70));
-    console.log(`▶ ${titulo}`);
+    console.log(`> ${titulo}`);
     console.log('='.repeat(70));
 };
 
