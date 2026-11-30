@@ -5,7 +5,8 @@ const { separador, mostrarRespuesta } = require('../utils/consola');
 async function obtenerMasVendidos() {
     separador('GET /api/v1/libreria/libros/mas-vendidos');
     try {
-        const { data } = await api.get('/api/v1/libreria/libros/mas-vendidos');
+        const { data, status } = await api.get('/api/v1/libreria/libros/mas-vendidos');
+        console.log(`Código HTTP: ${status}`);
         console.log(`Total de libros devueltos: ${data.length}`);
         mostrarRespuesta(data);
     } catch (error) {
