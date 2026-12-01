@@ -15,10 +15,11 @@ async function crearReserva(espacioId) {
     };
 
     try {
-        const response = await api.post(
-            'https://mock.apidog.com/m1/1422119-1435716-1539251/reservas',
-            reserva
-        );
+        const response = await api.post('/reservas', reserva, {
+    params: {
+        apidogApiId: 47898947
+    }
+});
 
         console.log('Código HTTP:', response.status);
         mostrarRespuesta(response.data);
@@ -33,9 +34,11 @@ async function liberarEspacio(id) {
     separador(`DELETE /reservas/${id} (Liberar un espacio)`);
 
     try {
-        const response = await api.delete(
-            `https://mock.apidog.com/m1/1422119-1435716-1539251/reservas/${id}`
-        );
+        const response = await api.delete(`/reservas/${id}`, {
+    params: {
+        apidogApiId: 47898948
+    }
+});
 
         console.log('Código HTTP:', response.status);
         mostrarRespuesta(response.data);

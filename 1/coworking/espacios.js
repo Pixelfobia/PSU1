@@ -9,9 +9,7 @@ async function obtenerEspacios() {
     separador('GET /espacios (Consultar todos los espacios)');
 
     try {
-        const response = await api.get(
-            'https://mock.apidog.com/m1/1422119-1435716-1539251/espacios'
-        );
+        const response = await api.get('/espacios');
 
         console.log('Código HTTP:', response.status);
         mostrarRespuesta(response.data);
@@ -26,9 +24,7 @@ async function obtenerEspacioPorId(id) {
     separador(`GET /espacios/${id} (Consultar un espacio por ID)`);
 
     try {
-        const response = await api.get(
-            `https://mock.apidog.com/m1/1422119-1435716-1539251/espacios/${id}`
-        );
+        const response = await api.get(`/espacios/${id}`);
 
         console.log('Código HTTP:', response.status);
         mostrarRespuesta(response.data);
