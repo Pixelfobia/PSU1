@@ -3,10 +3,10 @@ const { api } = require('../api');
 const { separador, mostrarRespuesta } = require('../utils/consola');
 
 async function crearPedido() {
-    separador('POST /api/v1/libreria/pedidos');
+    separador('POST /api/v1/pedidos');
     const cuerpo = { libroId: 1, cantidad: 2, usuarioId: 42 };
     try {
-        const { data, status } = await api.post('/api/v1/libreria/pedidos', cuerpo);
+        const { data, status } = await api.post('/api/v1/pedidos', cuerpo);
         console.log(`Código HTTP: ${status}`);
         console.log('Confirmación del pedido:');
         mostrarRespuesta(data);
@@ -16,9 +16,9 @@ async function crearPedido() {
 }
 
 async function obtenerPedidos(usuarioId = 42) {
-    separador(`GET /api/v1/libreria/pedidos?usuarioId=${usuarioId}`);
+    separador(`GET /api/v1/pedidos?usuarioId=${usuarioId}`);
     try {
-        const { data } = await api.get('/api/v1/libreria/pedidos', {
+        const { data } = await api.get('/api/v1/pedidos', {
             params: { usuarioId },
         });
         console.log(`Pedidos (libros adquiridos) del usuario ${usuarioId}:`);

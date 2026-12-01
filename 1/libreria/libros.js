@@ -3,9 +3,9 @@ const { api } = require('../api');
 const { separador, mostrarRespuesta } = require('../utils/consola');
 
 async function obtenerMasVendidos() {
-    separador('GET /api/v1/libreria/libros/mas-vendidos');
+    separador('GET /api/v1/libros/mas-vendidos');
     try {
-        const { data, status } = await api.get('/api/v1/libreria/libros/mas-vendidos');
+        const { data, status } = await api.get('/api/v1/libros/mas-vendidos');
         console.log(`Código HTTP: ${status}`);
         console.log(`Total de libros devueltos: ${data.length}`);
         mostrarRespuesta(data);
@@ -15,9 +15,9 @@ async function obtenerMasVendidos() {
 }
 
 async function obtenerLibrosConFiltros() {
-    separador('GET /api/v1/libreria/libros?editorial=Anaya&anio=1967');
+    separador('GET /api/v1/libros?editorial=Anaya&anio=1967');
     try {
-        const { data } = await api.get('/api/v1/libreria/libros', {
+        const { data } = await api.get('/api/v1/libros', {
             params: { anio: 1967, editorial: 'Anaya' },
         });
         console.log('Libros filtrados por año de publicación y editorial:');
@@ -28,9 +28,9 @@ async function obtenerLibrosConFiltros() {
 }
 
 async function obtenerDetalleLibro(id = 1) {
-    separador(`GET /api/v1/libreria/libros/${id}`);
+    separador(`GET /api/v1/libros/${id}`);
     try {
-        const { data } = await api.get(`/api/v1/libreria/libros/${id}`);
+        const { data } = await api.get(`/api/v1/libros/${id}`);
         mostrarRespuesta(data);
     } catch (error) {
         console.error(`Error al obtener el detalle del libro ${id}:`, error.message);
@@ -38,9 +38,9 @@ async function obtenerDetalleLibro(id = 1) {
 }
 
 async function obtenerLibroInexistente() {
-    separador('GET /api/v1/libreria/libros/9999 (error 404)');
+    separador('GET /api/v1/libros/9999 (error 404)');
     try {
-        const {data, status} = await api.get('/api/v1/libreria/libros/9999');
+        const {data, status} = await api.get('/api/v1/libros/9999');
         console.log(`Código HTTP: ${status}`);
         mostrarRespuesta(data);
     } catch (error) {

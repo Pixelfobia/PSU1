@@ -3,9 +3,9 @@ const { api } = require('../api');
 const { separador, mostrarRespuesta } = require('../utils/consola');
 
 async function obtenerCategorias() {
-    separador('GET /api/v1/libreria/categorias');
+    separador('GET /api/v1/categorias');
     try {
-        const { data } = await api.get('/api/v1/libreria/categorias');
+        const { data } = await api.get('/api/v1/categorias');
         console.log('Categorías y subcategorías de libros y revistas:');
         mostrarRespuesta(data);
     } catch (error) {
