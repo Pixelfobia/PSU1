@@ -3,11 +3,17 @@ const { api } = require('../api');
 const { separador, mostrarRespuesta } = require('../utils/consola');
 
 async function obtenerMasVendidos() {
-    separador('GET /api/v1/libros/mas-vendidos');
+
+    separador('GET /api/v1/libros/mas-vendidos?mes=2026-11');
     try {
-        const { data, status } = await api.get('/api/v1/libros/mas-vendidos');
+        const { data, status } = await api.get('/api/v1/libros/mas-vendidos', {
+            params: { mes: '2026-11' },
+        });
         console.log(`Código HTTP: ${status}`);
         console.log(`Total de libros devueltos: ${data.length}`);
+        if (data.length > 0) {
+            console.log(`Mes considerado: ${data[0].mesConsiderado}`);
+        }
         mostrarRespuesta(data);
     } catch (error) {
         console.error('Error al obtener los más vendidos:', error.message);
